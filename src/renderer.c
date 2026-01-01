@@ -151,3 +151,35 @@ float Renderer_get_aspect_fit_scale(Renderer* renderer, AspectFitHandle aspectFi
     return 1.0f;
 }
 
+RenderTexture* Renderer_create_render_texture(Renderer* renderer, int width, int height) {
+    if (renderer && renderer->vtable && renderer->vtable->create_render_texture) {
+        return renderer->vtable->create_render_texture(renderer, width, height);
+    }
+    return NULL;
+}
+
+void Renderer_destroy_render_texture(Renderer* renderer, RenderTexture* renderTexture) {
+    if (renderer && renderer->vtable && renderer->vtable->destroy_render_texture) {
+        renderer->vtable->destroy_render_texture(renderer, renderTexture);
+    }
+}
+
+void Renderer_begin_render_texture(Renderer* renderer, RenderTexture* renderTexture) {
+    if (renderer && renderer->vtable && renderer->vtable->begin_render_texture) {
+        renderer->vtable->begin_render_texture(renderer, renderTexture);
+    }
+}
+
+void Renderer_end_render_texture(Renderer* renderer) {
+    if (renderer && renderer->vtable && renderer->vtable->end_render_texture) {
+        renderer->vtable->end_render_texture(renderer);
+    }
+}
+
+void* Renderer_get_render_texture_texture(Renderer* renderer, RenderTexture* renderTexture) {
+    if (renderer && renderer->vtable && renderer->vtable->get_render_texture_texture) {
+        return renderer->vtable->get_render_texture_texture(renderer, renderTexture);
+    }
+    return NULL;
+}
+

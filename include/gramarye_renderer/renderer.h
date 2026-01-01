@@ -100,6 +100,13 @@ typedef struct RendererVTable {
     void (*unload_texture)(Renderer* renderer, void* textureHandle);
     void* (*load_font)(Renderer* renderer, const char* path, float fontSize);
     void (*unload_font)(Renderer* renderer, void* fontHandle);
+    
+    // Render textures (for off-screen rendering)
+    RenderTexture* (*create_render_texture)(Renderer* renderer, int width, int height);
+    void (*destroy_render_texture)(Renderer* renderer, RenderTexture* renderTexture);
+    void (*begin_render_texture)(Renderer* renderer, RenderTexture* renderTexture);
+    void (*end_render_texture)(Renderer* renderer);
+    void* (*get_render_texture_texture)(Renderer* renderer, RenderTexture* renderTexture);  // Returns texture handle for drawing
 
     // Query functions
     bool (*should_close)(Renderer* renderer);
@@ -159,6 +166,13 @@ RenderVector2 Renderer_screen_to_world(Renderer* renderer, CameraHandle camera, 
 // Camera property accessors
 float Renderer_get_camera_zoom(Renderer* renderer, CameraHandle camera);
 float Renderer_get_aspect_fit_scale(Renderer* renderer, AspectFitHandle aspectFit);
+
+// Render texture functions
+RenderTexture* Renderer_create_render_texture(Renderer* renderer, int width, int height);
+void Renderer_destroy_render_texture(Renderer* renderer, RenderTexture* renderTexture);
+void Renderer_begin_render_texture(Renderer* renderer, RenderTexture* renderTexture);
+void Renderer_end_render_texture(Renderer* renderer);
+void* Renderer_get_render_texture_texture(Renderer* renderer, RenderTexture* renderTexture);
 
 #endif // RENDERER_H
 
